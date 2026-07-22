@@ -1,0 +1,79 @@
+/* Design tokens — plain dark theme (GitHub/shadcn-zinc style). Neutral
+   gray-black surfaces, a single flat cyan accent used sparingly. No web fonts,
+   flat solid fills only. */
+:root {
+  color-scheme: dark;
+
+  /* Neutral surfaces */
+  --bg: #0f0f10;
+  --surface: #17171a;
+  --elevated: #1f1f23; /* hover / raised */
+  --border: #26262b;
+  --border-faint: #202024;
+
+  /* Text */
+  --text: #e6e6e9;
+  --muted: #9a9aa3;
+  --faint: #6e6e78;
+
+  /* Single accent (SimpMusic cyan, from the app logo), flat/solid only */
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+  --accent-fg: #0c1518; /* text on solid accent (>= 4.5:1) */
+  --accent-tint: rgba(34, 211, 238, 0.12);
+  --accent-border: rgba(34, 211, 238, 0.42);
+
+  /* Semantic (method chips / statuses), muted */
+  --green: #3fb950;
+  --green-dim: rgba(63, 185, 80, 0.15);
+  --orange: #e0823d;
+  --orange-dim: rgba(224, 130, 61, 0.15);
+  --red: #f0776a;
+  --red-dim: rgba(240, 119, 106, 0.14);
+
+  /* Fonts — system only */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Modest type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-h1: 1.75rem;
+
+  --leading: 1.55;
+  --leading-tight: 1.25;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* One subtle shadow, reserved for overlays (toast) */
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+
+  /* Motion — color/background/border only */
+  --dur: 130ms;
+  --ease: ease;
+
+  /* Layout */
+  --maxw: 1080px;
+  --maxw-narrow: 760px;
+  --nav-h: 56px;
+  --z-nav: 100;
+  --z-toast: 200;
+}

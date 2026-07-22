@@ -1,0 +1,229 @@
+/* Search view (lrclib-style): centered home + vertical results list.
+   The header is hidden on this route (see components.css). */
+
+.searchview {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Home: centered vertically + horizontally */
+.searchview--home {
+  min-height: calc(100dvh - 8rem);
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  padding-block: var(--space-6);
+}
+.searchview--home .searchbar {
+  width: min(30rem, 100%);
+}
+
+/* Results: top-aligned */
+.searchview--results {
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  align-items: stretch;
+}
+
+.searchview__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.searchview--results .searchview__top {
+  align-items: flex-start;
+}
+.searchview__below {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Home logo + wordmark + links */
+.home__logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+}
+.home__wordmark {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--text);
+}
+.home__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.home__link {
+  color: var(--muted);
+  transition: color var(--dur) var(--ease);
+}
+.home__link:hover {
+  color: var(--accent);
+}
+.home__sep {
+  color: var(--faint);
+}
+
+/* Pill search bar with a round accent button at the right end */
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  background: #0a0a0b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.3rem 0.3rem 1.1rem;
+  transition: border-color var(--dur) var(--ease);
+}
+.searchbar:focus-within {
+  border-color: var(--accent);
+}
+.searchbar__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: var(--text-base);
+  padding-block: 0.55rem;
+}
+.searchbar__input::placeholder {
+  color: var(--faint);
+}
+.searchbar__input:focus {
+  outline: none;
+}
+.searchbar__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.searchbar__go {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background: var(--accent);
+  color: var(--accent-fg);
+  transition: background var(--dur) var(--ease);
+}
+.searchbar__go:hover {
+  background: var(--accent-hover);
+}
+.searchbar__go svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Results heading + list */
+.results__heading {
+  font-size: var(--text-md);
+  font-weight: 400;
+  color: var(--muted);
+}
+.results__heading b {
+  color: var(--text);
+  font-weight: 600;
+}
+.results {
+  min-height: 4rem;
+}
+.results__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Result row (no thumbnail) */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.row:hover {
+  background: var(--elevated);
+  border-color: var(--faint);
+}
+.row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.row__title {
+  font-weight: 600;
+  font-size: var(--text-md);
+  color: var(--text);
+  word-break: break-word;
+}
+.row__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.row__sub {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  word-break: break-word;
+}
+.row__eye {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  color: var(--faint);
+  border: 1px solid transparent;
+  transition:
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.row:hover .row__eye {
+  color: var(--accent);
+  background: var(--surface);
+  border-color: var(--border);
+}
+.row__eye svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Load more + inline states */
+.results__more {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-2);
+}
+.results__more-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

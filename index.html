@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SimpMusic Lyrics — open community lyrics database</title>
+    <meta
+      name="description"
+      content="Search the open, community-contributed SimpMusic lyrics database. Plain and time-synced lyrics plus translations, keyed by YouTube video ID. Educational and non-commercial."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f0f10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SimpMusic Lyrics — open community lyrics database" />
+    <meta
+      property="og:description"
+      content="Search plain and time-synced lyrics plus community translations from the open SimpMusic library, keyed by YouTube video ID."
+    />
+    <link rel="icon" href="./simpmusic-logo.png" type="image/png" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <div class="boot" role="status" aria-live="polite">
+        <span class="boot__pulse" aria-hidden="true"></span>
+        <span class="boot__text">Loading SimpMusic Lyrics…</span>
+      </div>
+    </div>
+    <noscript>
+      <p style="padding: 2rem; text-align: center; color: #e6e6e9; background: #0f0f10; font-family: system-ui, sans-serif">
+        SimpMusic Lyrics is an interactive search app that requires JavaScript to be enabled.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

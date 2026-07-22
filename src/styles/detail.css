@@ -1,0 +1,210 @@
+/* Detail view (lrclib-style): compact text header, version pills, a centered
+   pill toggle, and a lyrics box with a floating copy button. */
+
+.detail {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-top: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+/* Compact text header (no thumbnail) */
+.detail__head {
+  display: grid;
+  gap: var(--space-2);
+}
+.detail__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+.detail__artist {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.detail__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-top: var(--space-1);
+}
+.detail__credit {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.badge--vote svg {
+  color: var(--muted);
+}
+.detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.chip--id {
+  cursor: pointer;
+}
+
+/* Version picker (pills) */
+.detail__versions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.detail__versions:empty {
+  display: none;
+}
+.detail__versions-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+.version {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  transition:
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.version:hover {
+  color: var(--text);
+  background: var(--elevated);
+}
+.version--active {
+  color: var(--text);
+  background: var(--elevated);
+  border-color: var(--faint);
+}
+.version__vote {
+  color: var(--faint);
+}
+.version--active .version__vote {
+  color: var(--accent);
+}
+.version__synced {
+  color: var(--accent);
+}
+
+/* Centered pill toggle */
+.toggle {
+  justify-self: center;
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.toggle__btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+  transition:
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+.toggle__btn:hover:not([disabled]) {
+  color: var(--text);
+}
+.toggle__btn--active {
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+.toggle__btn[disabled] {
+  color: var(--faint);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Panel */
+.detail__panel {
+  display: grid;
+  gap: var(--space-3);
+  outline: none;
+}
+.detail__panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+/* Lyrics box with floating copy button */
+.lyricsbox {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.lyricsbox__text {
+  margin: 0;
+  max-height: 65vh;
+  overflow-y: auto;
+  font-family: var(--font-body);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.85;
+  font-size: var(--text-md);
+  color: var(--text);
+  padding-bottom: 2.5rem;
+}
+.lyricsbox__copy {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  box-shadow: var(--shadow);
+  transition:
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.lyricsbox__copy:hover {
+  color: var(--accent-fg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.lyricsbox__copy svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Translations */
+.lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.lyric__credit {
+  font-size: var(--text-xs);
+  color: var(--faint);
+}
