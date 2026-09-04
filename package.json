@@ -13,5 +13,8 @@
     "@cloudflare/vite-plugin": "^1.54.4",
     "typescript": "^7.0.2",
     "vite": "^8.1.5"
+  },
+  "dependencies": {
+    "@emnapi/runtime": "1.11.3"
   }
 }
